@@ -1,0 +1,43 @@
+// 36 boons: permanent campaign upgrades, drafted after even floors.
+// Tuple: [name, text, hook] — hook ids are implemented in engine.js.
+const RAW = [
+  ["Sharper Edge", "Tearing costs 0 energy for the first tear each turn", "freeFirstTear"],
+  ["Resonance Bell", "Matching-ink splices resonate for +6 instead of +3", "bigResonance"],
+  ["Clash Cymbals", "Countering splices draw 2 cards instead of 1", "bigClash"],
+  ["Thick Paper", "+12 max HP, heal 12 now", "thickPaper"],
+  ["Inkwell Heart", "Start each duel with 10 guard", "startGuard"],
+  ["Second Tray", "Splice tray holds a third half; splice any two", "thirdTray"],
+  ["Gilded Tear", "Whole plays gain +3 value on both halves", "gildedWhole"],
+  ["Frayed Edge", "Torn halves gain +2 value", "frayed"],
+  ["Splice Glue", "Spliced cards cost 1 less to play whole", "cheapSplice"],
+  ["Paper Armour", "Guard never expires between turns", "keepGuard"],
+  ["Venom Quill", "Your poison ticks for +1 per stack", "venomPlus"],
+  ["Drain Ribbon", "Drain heals for full damage", "fullDrain"],
+  ["Lucky Fold", "Gamble halves always roll at least half", "luckyGamble"],
+  ["Echo Chamber", "Echo repeats at full value", "fullEcho"],
+  ["Counterweight", "Counter-ink strikes pierce for double, not half again", "doubleCounter"],
+  ["Wide Hand", "Draw 6 cards each turn instead of 5", "wideHand"],
+  ["Deep Pockets", "+1 energy every turn", "plusEnergy"],
+  ["Field Medic", "Heal 4 HP after every duel", "duelHeal"],
+  ["Blank Eater", "Torn Blanks heal you 3 when drawn", "blankHeal"],
+  ["Stagger Stone", "Stagger also delays the rival pattern by one", "staggerDelay"],
+  ["Ward Weaver", "Ward halves also grant +4 guard", "wardPlus"],
+  ["Mend Ribbon", "Mend halves heal double", "mendDouble"],
+  ["Surge Coil", "Surge halves grant +2 energy", "surgeDouble"],
+  ["Drawstring", "Draw halves draw 2 cards", "drawDouble"],
+  ["Pierce Awl", "Pierce halves gain +4 value", "piercePlus"],
+  ["Shatter Mallet", "Shatter halves triple vs guarding rivals", "shatterTriple"],
+  ["Thirst Chalice", "Thirst halves also drain", "thirstDrain"],
+  ["First Tear Bell", "The first card you tear each duel splices instantly", "instantFirst"],
+  ["Tray Magnet", "Start each duel with a random half in the tray", "trayStart"],
+  ["Rival Reader", "See the rival's next two intents", "seeTwo"],
+  ["Paper Phoenix", "Once per campaign, survive death at 1 HP", "phoenix"],
+  ["Gold Leaf", "Drafts offer 4 cards instead of 3", "draftFour"],
+  ["Boon Magnet", "Boon drafts offer 4 instead of 3", "boonFour"],
+  ["Restful Margin", "Resting between duels heals double", "restDouble"],
+  ["Event Compass", "Events always offer a healing choice", "eventHeal"],
+  ["Tearline Crown", "Every splice also heals you 2", "spliceHeal"],
+];
+export const BOONS = RAW.map((r, i) => ({ id: i, name: r[0], text: r[1], hook: r[2] }));
+export const BOON_COUNT = BOONS.length;
+export function boonByHook(hook) { return BOONS.find((b) => b.hook === hook); }
